@@ -36,7 +36,7 @@
     "@relaymessenger/sdk": "0.5.8-staging.1"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "0.86.0",
+    "@earendil-works/pi-coding-agent": "1.9.0",
     "@types/node": "26.6.2",
     "typescript": "7.0.2",
     "vitest": "4.1.11"
