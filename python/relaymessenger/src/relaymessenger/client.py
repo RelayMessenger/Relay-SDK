@@ -515,12 +515,18 @@ class _Transport:
         return self._api_key
 
     def _put(self, url: str, data: bytes, headers: Mapping[str, str]) -> Tuple[int, Mapping[str, str]]:
-        request = urllib.request.Request(url, data=data, method="PUT", headers=dict(headers))
+        request_headers = dict(headers)
+        if not any(key.lower() == "user-agent" for key in request_headers):
+            request_headers["user-agent"] = USER_AGENT
+        request = urllib.request.Request(url, data=data, method="PUT", headers=request_headers)
         try:
             with urllib.request.urlopen(request, timeout=self._timeout) as response:
                 return int(response.status), dict(response.headers)
         except urllib.error.HTTPError as error:
-            return int(error.code), dict(error.headers or {})
+            try:
+                return int(error.code), dict(error.headers or {})
+            finally:
+                error.close()
 
     async def upload(self, allocation: Mapping[str, Any], data: bytes) -> None:
         headers = dict(allocation.get("required_headers") or {})
