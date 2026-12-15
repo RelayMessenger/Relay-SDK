@@ -217,6 +217,8 @@ async def test_message_create_sends_the_idempotency_key_header(server: _Server) 
 
 
 async def test_attachment_upload_puts_the_bytes_with_the_required_headers_and_no_token(server: _Server) -> None:
+    from relaymessenger.client import USER_AGENT
+
     allocation: Any = {
         "attachment_id": "att",
         "upload_url": f"{server.base_url}/upload/att",
@@ -228,7 +230,22 @@ async def test_attachment_upload_puts_the_bytes_with_the_required_headers_and_no
     await _relay(server).attachments.upload(allocation, b"PNG")
     method, path, headers, body = server.seen[0]
     assert (method, path, headers["content-type"], body) == ("PUT", "/upload/att", "image/png", b"PNG")
+    assert headers["user-agent"] == USER_AGENT
     assert "authorization" not in headers
+
+
+async def test_attachment_upload_preserves_explicit_user_agent_header(server: _Server) -> None:
+    allocation: Any = {
+        "attachment_id": "att",
+        "upload_url": f"{server.base_url}/upload/att",
+        "download_url": "",
+        "http_method": "PUT",
+        "expires_at": "",
+        "required_headers": {"Content-Type": "image/png", "User-Agent": "custom-uploader/1.0"},
+    }
+    await _relay(server).attachments.upload(allocation, b"PNG")
+    assert server.seen[0][2]["user-agent"] == "custom-uploader/1.0"
+    assert "authorization" not in server.seen[0][2]
 
 
 async def test_one_of_rules_refuse_before_sending(server: _Server) -> None:
