@@ -94,6 +94,40 @@ describe("published artifact contracts", () => {
     expect(runtime.includes(Buffer.from(JSON.stringify(pkg.version)))).toBe(true);
   });
 
+  it("normalizes nested workspace sdk and node_modules labels identically to hoisted layouts", () => {
+    const check = spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        [
+          'import assert from "node:assert/strict";',
+          'import { normalizeRuntimeBundle } from "./scripts/build.mjs";',
+          'const sample = [',
+          '  "// ../../node_modules/ws/lib/constants.js",',
+          '  "  \\"../../node_modules/ws/lib/constants.js\\"(exports, module) {",',
+          '  "// ../sdk/node_modules/ws/lib/websocket.js",',
+          '  "  \\"../sdk/node_modules/ws/lib/websocket.js\\"(exports, module) {",',
+          '  "// ../sdk/dist/client.js",',
+          '  "  \\"../sdk/dist/client.js\\"(exports, module) {",',
+          '].join("\\n");',
+          'const out = normalizeRuntimeBundle(sample);',
+          'assert.doesNotMatch(out, /(?:\\.\\.\\/)+(?:node_modules|sdk)\\//u);',
+          'assert.equal(out, [',
+          '  "// node_modules/ws/lib/constants.js",',
+          '  "  \\"node_modules/ws/lib/constants.js\\"(exports, module) {",',
+          '  "// node_modules/ws/lib/websocket.js",',
+          '  "  \\"node_modules/ws/lib/websocket.js\\"(exports, module) {",',
+          '  "// node_modules/@relaymessenger/sdk/dist/client.js",',
+          '  "  \\"node_modules/@relaymessenger/sdk/dist/client.js\\"(exports, module) {",',
+          '].join("\\n"));',
+        ].join("\n"),
+      ],
+      { cwd: root, encoding: "utf8" },
+    );
+    expect(check.status, check.stderr).toBe(0);
+  });
+
   it("keeps the package release guard monorepo-bound, exact-SHA, and non-injectable", () => {
     const guard = read("scripts/staging-release-guard.mjs");
     expect(guard).toContain("GITHUB_REPOSITORY");

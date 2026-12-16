@@ -87,11 +87,11 @@
     "agents": ">=0.25.0 <1.0.0",
     "ai": "^7.0.107",
     "chat": "^4.41.0",
-    "zod": "^4.6.5"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@cloudflare/think": "0.20.1",
-    "@cloudflare/vitest-plugin": "1.3.7",
+    "@cloudflare/vitest-plugin": "1.11.3",
     "@types/mdast": "4.0.4",
     "@types/node": "26.6.2",
     "agents": "0.27.0",
@@ -99,8 +99,8 @@
     "chat": "4.41.0",
     "esbuild": "0.28.2",
     "typescript": "7.0.2",
-    "vitest": "4.1.11",
-    "wrangler": "4.148.0",
-    "zod": "4.6.5"
+    "vitest": "4.1.12",
+    "wrangler": "4.173.1",
+    "zod": "4.6.6"
   }
 }

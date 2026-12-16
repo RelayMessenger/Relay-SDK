@@ -40,7 +40,7 @@
     "@types/ws": "^8.18.1",
     "tsx": "4.23.13",
     "typescript": "^5.9.3",
-    "vitest": "^4.0.0",
+    "vitest": "^4.1.12",
     "yaml": "^2.9.1",
     "chat": "4.41.0",
     "@modelcontextprotocol/client": "2.3.0"
@@ -61,7 +61,7 @@
     "openclaw@2026.9.5": true,
     "protobufjs@7.6.6": true,
     "tree-sitter-bash@0.25.1": true,
-    "workerd@1.20260918.1": true
+    "workerd@1.20261208.1": true
   },
   "overrides": {
     "undici@7.29.1": "7.30.2",
