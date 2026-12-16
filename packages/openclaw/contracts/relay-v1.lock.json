@@ -7,8 +7,8 @@
   },
   "relaySdk": {
     "package": "@relaymessenger/sdk",
-    "version": "0.5.8-staging.1",
-    "integrity": "sha512-WlA+6AUQPdcPbRBiGMy4xRSmKfqudAjRKUQiJzdo94nKtVSG0vlVxNxJa1ViSlp5B9PbKFnnmOfTXZZTtZ656A==",
+    "version": "0.5.9-staging.0",
+    "integrity": "sha512-LTaUVcDx73w5cbzStSTlzk67NqY1BnUFJL+a4kuu7MwXQuDqI3W7WA0fCn02t4EJpsJfVkS/OnXRosURmCUgmA==",
     "operationsSha256": "e094bf711e65ec5d37c2ca0203cf589be5747308aef8d590fd7cc5af0ac71564",
     "workspaceOpenapiSha256": "90dfe59321c268430d9785513a1a10b0d09b027dd6aa897cf8d03a69c071ad73",
     "usedOperations": [
