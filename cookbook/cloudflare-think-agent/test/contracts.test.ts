@@ -366,7 +366,7 @@ describe("locked runtime contracts", () => {
       "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
     );
     expect(workflow).toContain(
-      "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+      "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
     );
     expect(workflow).toMatch(/persist-credentials: false/u);
     expect(workflow).not.toMatch(/uses: actions\/[^@\n]+@v\d/u);
